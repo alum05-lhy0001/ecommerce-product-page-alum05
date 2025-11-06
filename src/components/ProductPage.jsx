@@ -39,12 +39,18 @@ function ProductInfo({ product }) {
       <h1 className="product-title">{product.title}</h1>
       <p className="product-description">
         {/* Conditionally render full or short description */}
-        {isExpanded || !needsToggle ? product.description : shortDescription}
+        <span id={`product-desc-${product.id}`}>
+          {isExpanded || !needsToggle ? product.description : shortDescription}
+        </span>
+
         {/* Render toggle button only if description is long */}
         {needsToggle && (
           <button
+            type="button"
             onClick={() => setIsExpanded(!isExpanded)}
             className="read-more-toggle-button"
+            aria-expanded={isExpanded}
+            aria-controls={`product-desc-${product.id}`}
           >
             {isExpanded ? 'Read Less' : 'Read More'}
           </button>
@@ -78,7 +84,7 @@ function ProductPage() {
         <ProductInfo product={product} />
         {/* Placeholder for future features */}
         <div className="quantity-placeholder-section">
-          <p className="quantity-placeholder-text">Quantity: [Placeholder for Quantity Selector]Sophia version</p>
+          <p className="quantity-placeholder-text">Quantity: [Placeholder for Quantity Selector]</p>
           <button className="add-to-cart-button">
             Add to Cart
           </button>
